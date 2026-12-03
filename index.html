@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AKLM Hub</title>
+<style>
+  body{margin:0;background:#0b1220;color:#e8ecf3;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.6}
+  main{max-width:640px;margin:0 auto;padding:40px 16px}
+  img{width:96px;height:96px;border-radius:20px}
+  a{color:#f5b81c}
+  .code{display:none;margin-top:24px;padding:16px;border:1px solid #f5b81c;border-radius:12px;background:#111a2b}
+  .code b{display:block;word-break:break-all;font-family:Consolas,monospace;margin:8px 0}
+  button{background:#f5b81c;color:#0b1220;border:0;border-radius:8px;padding:8px 14px;font-weight:600;cursor:pointer}
+</style>
+</head>
+<body>
+<main>
+  <img src="logo.png" alt="AKLM Hub logo">
+  <h1>AKLM Hub</h1>
+  <p>AKLM Hub is a personal tool that shows my own TikTok video stats on my own computer. It is read-only: it never posts, edits or deletes anything.</p>
+  <p><a href="terms.html">Terms of Service</a> · <a href="privacy.html">Privacy Policy</a></p>
+  <div class="code" id="box">
+    Sign-in approved. Copy this code into the AKLM Hub Connections page:
+    <b id="code"></b>
+    <button type="button" id="copy">Copy code</button> <span id="done"></span>
+  </div>
+</main>
+<script>
+  (function(){
+    var q = new URLSearchParams(location.search), c = q.get('code'), e = q.get('error');
+    var box = document.getElementById('box');
+    if (c) {
+      box.style.display = 'block';
+      document.getElementById('code').textContent = c;
+      document.getElementById('copy').onclick = function(){
+        navigator.clipboard.writeText(c).then(function(){ document.getElementById('done').textContent = 'Copied'; });
+      };
+    } else if (e) {
+      box.style.display = 'block';
+      box.textContent = 'Sign-in was not approved (' + e + '). You can close this page and try again from the Hub.';
+    }
+  })();
+</script>
+</body>
+</html>
